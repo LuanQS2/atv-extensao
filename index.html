@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta Cidadão IoT - Guia de Replicação</title>
+    <link rel="stylesheet" href="src/style/style.css">
+</head>
+<body>
+
+<header>
+    <span class="animated">PrevineTech</span>
+
+    <nav class="navbar">
+        <ul class="nav_link animated-nav">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="#">Projeto</a></li>
+            <li><a href="#">Sobre Nós</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="hero-section">
+        <div class="primary-container">
+            <h1>O Conceito IoT e a Aplicação Social</h1>
+            <p>O <strong>Alerta Cidadão IoT</strong> é um protótipo educacional que demonstra o ciclo de funcionamento da Internet das Coisas: Sensorização, Processamento e Atuação. Nosso foco é inspirar soluções de baixo custo para a prevenção de desastres, como inundações.</p>
+            <h2>Descrição Técnica Simplificada</h2>
+            <p>O sistema mede a distância (nível de água simulado) com o Sensor HC-SR04, o Arduino processa o dado e, se a leitura for inferior ao limite de risco (< 10 cm), ele aciona o LED vermelho (alerta) e exibe uma mensagem no Display LCD.</p>
+        </div>
+    </section>
+        
+    <section class="componentes-section"> 
+        <div class="componentes-text">
+            <h2>Componentes Necessários (Virtuais)</h2>
+            <p>Este projeto é 100% replicável no ambiente de simulação online e gratuito do <strong>Wokwi</strong>. Deslize para ver os componentes!</p>   
+        </div>
+        
+        <div class="componentes-carrossel">
+            
+            <button class="prev-button" aria-label="Anterior">&lt;</button>
+            
+            <div class="carousel-track">
+                
+                <div class="item">
+                    <div class="item-img">
+                        <img src="src/img/Arduino Uno.png" alt="Arduino Uno">
+                    </div> 
+                    <h3>Arduino Uno R3</h3>
+                    <p>O cérebro do sistema. Executa o código e a lógica de alerta.</p>
+                </div>
+                
+                <div class="item">
+                    <div class="item-img">
+                        <img src="src/img/HC-SR04.png" alt="Sensor Ultrassônico HC-SR04">
+                    </div> 
+                    <h3>Sensor Ultrassônico HC-SR04</h3>
+                    <p>Coleta de Dados (mede a distância/nível).</p>
+                </div>
+                
+                <div class="item">
+                    <div class="item-img">
+                        <img src="src/img/LCD I2C.png" alt="Display LCD 16x2 I2C">
+                    </div> 
+                    <h3>Display LCD 16x2 I2C</h3>
+                    <p>Saída de Dados (exibe nível e status).</p>
+                </div>
+                
+                <div class="item">
+                    <div class="item-img">
+                        <img src="src/img/LED.png" alt="LED de Alerta">
+                    </div> 
+                    <h3>LED de Alerta</h3>
+                    <p>Atuador (alerta visual imediato).</p>
+                </div>
+                
+            </div>
+            
+            <button class="next-button" aria-label="Próximo">&gt;</button>
+            
+        </div>
+    
+    </section>
+    <section class="Passo-a-passo-section">
+        <div class="container-card">
+            <div class="card-txt">
+                <h2>Tutorial de Montagem e Fiação no Wokwi</h2>
+                <h4>Siga estas etapas para montar o circuito:</h4>
+            </div>
+            <div class="card-passos">
+                <ol>
+                    <li>Acesse o <strong><a href="https://wokwi.com/arduino">Wokwi</a></strong> e crie um novo projeto (Arduino Uno).</li>
+                    <li>Adicione todos os componentes listados na seção 2. Você faz isso clicando no botão de + no canto superior direito da tela.</li>
+                    <li>Faça as conexões dos pinos conforme o seguindo a tabela abaixo abaixo. A comunicação I2C do LCD (A4 e A5) simplifica a fiação.</li>
+                </ol>
+            </div>
+    </section>
+
+    <section class="table-section">
+        <div class="table-container">
+            <h3>Tabela Final de Conexões (Guia de Fiação)</h3>
+            <p>Use esta tabela junto ao diagrama visual para garantir que cada pino esteja conectado corretamente ao Arduino Uno.</p>
+    
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componente</th>
+                        <th>Pino no Componente</th>
+                        <th>Conecta ao Pino (Arduino Uno)</th>
+                        <th>Tipo de Sinal / Finalidade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Energia (Geral)</td>
+                        <td><strong>VCC</strong> (LCD e Sensor)</td>
+                        <td><strong>5V</strong></td>
+                        <td>Alimentação do Circuito</td>
+                    </tr>
+                    <tr>
+                        <td>Terra</td>
+                        <td><strong>GND</strong> (todos)</td>
+                        <td><strong>GND</strong></td>
+                        <td>Terra (Referência de tensão zero)</td>
+                    </tr>
+                    <tr>
+                        <td>Display LCD I2C</td>
+                        <td><strong>SDA</strong> (Dados)</td>
+                        <td><strong>A4</strong> (Analógico)</td>
+                        <td>Comunicação I2C</td>
+                    </tr>
+                    <tr>
+                        <td>Display LCD I2C</td>
+                        <td><strong>SCL</strong> (Clock)</td>
+                        <td><strong>A5</strong> (Analógico)</td>
+                        <td>Comunicação I2C</td>
+                    </tr>
+                    <tr>
+                        <td>Sensor HC-SR04</td>
+                        <td><strong>Trig</strong> (Disparo)</td>
+                        <td><strong>D9</strong> (Digital)</td>
+                        <td>Sinal de Disparo (Saída)</td>
+                    </tr>
+                    <tr>
+                        <td>Sensor HC-SR04</td>
+                        <td><strong>Echo</strong> (Retorno)</td>
+                        <td><strong>D8</strong> (Digital)</td>
+                        <td>Sinal de Retorno (Entrada)</td>
+                    </tr>
+                    <tr>
+                        <td>LED de Alerta</td>
+                        <td><strong>Ânodo (+)</strong> (Via Resistor)</td>
+                        <td><strong>D10</strong> (Digital)</td>
+                        <td>Saída de Alerta Controlada</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+        
+    <section>
+        <div class="demo-container">
+            <h2>Demonstração, Evidências e Replicação</h2>
+            <h3>Como Testar o Alerta (Simulação)</h3>
+            <p>Após iniciar a simulação no Wokwi, clique no Sensor Ultrassônico e ajuste o controle deslizante para provar a lógica:</p>
+            <ul>
+                <li>Status OK: Distância > 10 cm. O LED permanece apagado.</li>
+                <li>Status RISCO: Distância &le; 10 cm. O LED acende e o LCD mostra a mensagem de alerta.</li>
+            </ul>
+            <h3>Testar o Porjeto</h3>
+            
+           <iframe src="https://wokwi.com/projects/448868914343538689" width="100%" height="900" frameborder="0" allowfullscreen></iframe>
+
+
+           <button class="button"><a href="https://wokwi.com/projects/448868914343538689" target="_blank">Acessar em uma nova Guia</a></button>
+        </div>
+    </section>
+</main>
+
+        <footer>
+            <hr>
+            <p>Desenvolvido por <strong>Luan Qualhareli Segura</strong> juntamente com o grupo para o Projeto de Extensão Atividades de Extensão V.</p>
+        </footer>
+
+<script src="src/js/script.js"></script>
+</body>
+</html>
